@@ -101,7 +101,9 @@
       "startPrice": 72.40505705,
       "startPublishTime": 1796196993,
       "endTs": 1796197914,
-      "resolvedSide": null
+      "resolvedSide": "yes",
+      "endPrice": 72.73000121,
+      "endPublishTime": 1796198114
     },
     "3f6yaXbkC8PeSJ4FcQvqJu72GbgvpKgnRoS53vDhKNdQ": {
       "asset": "BTC",
@@ -109,7 +111,9 @@
       "startPrice": 59768.8876741,
       "startPublishTime": 1796196965,
       "endTs": 1796197915,
-      "resolvedSide": null
+      "resolvedSide": "yes",
+      "endPrice": 60007.57647336,
+      "endPublishTime": 1796197931
     },
     "5rX9sjJYTvrekKggXuWUfxffu6ZM5xPxui4HGJLTabbP": {
       "asset": "BTC",
@@ -181,7 +185,9 @@
       "startPrice": 72.39808317,
       "startPublishTime": 1796196930,
       "endTs": 1796197839,
-      "resolvedSide": null
+      "resolvedSide": "yes",
+      "endPrice": 72.73000121,
+      "endPublishTime": 1796198114
     },
     "93wBkgD7i4qTRX26DjSPzgKRRzfjRicFdsRcDwWRsWKV": {
       "asset": "BTC",
@@ -189,7 +195,9 @@
       "startPrice": 59771.91149167,
       "startPublishTime": 1796196930,
       "endTs": 1796197840,
-      "resolvedSide": null
+      "resolvedSide": "yes",
+      "endPrice": 60007.57647336,
+      "endPublishTime": 1796197931
     },
     "Er2nqPGwHcGkkG2fPLFQWypzwQ9iHbnLqsjoU5h6mFNR": {
       "asset": "BTC",
