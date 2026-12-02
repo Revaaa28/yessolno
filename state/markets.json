@@ -157,61 +157,61 @@
       "lastSig": "5TVQ9H1tpL6mmwibRq2cqAF1sWJECx7eWa5isW1xFMmQPdEQrjtVyFkLHmPJHFce6gkRhQvGPLMouqVAQpWajpQx",
       "trades": 0,
       "volumeRaw": 0,
-      "done": false
+      "done": true
     },
     "G8MCt3VC2JB1v69sjAG3s6kTQiZy2RJa5hZNbmpvQhXf": {
       "lastSig": "5z8Bvg6WbcT4mtbspAHP7WUzZLUgJY7v2mCou18G8i471EcStkM4iQYAxB1BPhx4RZVXuRFcidZ3iq1iUVNc7rQm",
       "trades": 0,
       "volumeRaw": 0,
-      "done": false
+      "done": true
     },
     "A96DdktGcfksdK8Unk7LNfByqdEaxFMUymzjJXK1ijza": {
       "lastSig": "LDPMZJQAZTfNNGEXuwxcbMxPD6aYgUcxCFPg7RvS41qDsT6KwBDy1LnyXGyktXyc8AWmmYY4YFJc65omJPs9X2t",
       "trades": 0,
       "volumeRaw": 0,
-      "done": false
+      "done": true
     },
     "Fprb3jdCTPQFfvVYaPMprnn6TeKoNjxbESFoXAnzWfEG": {
       "lastSig": "4Sc3WgwEW6CBVjrj7afkm1XrX4AHvRdFsL7McMDxtTFuYNWwLUdaAm4PKm6i9iPoUpVhEUxXu4ZXytQBTm84QuW3",
       "trades": 0,
       "volumeRaw": 0,
-      "done": false
+      "done": true
     },
     "DvUsRYYBHkh1q1xWgx27FzwxUKkYRXMywXnveEqp3ff6": {
       "lastSig": "3s7kbNU53quAu1zH5UkUhcSx6fgxjN4QqSMnUZUMqQ9FSmVm4ZEHLCXCEiYQAmc3vmHu9hTtP6mt3LyPzxoo77LQ",
       "trades": 0,
       "volumeRaw": 0,
-      "done": false
+      "done": true
     },
     "5XnF21E4XSNwpDRTtgRLsJ8yCJbzwiApCNaECqL7GuaQ": {
       "lastSig": "4NeHbTvddQHFCTtyUCLKU8eAhqkhAjoG3UdZpJRUr37GcrrhELyW9W7CyUd3dsEvkNQEmXTNY958VmEcidLWw9rg",
       "trades": 0,
       "volumeRaw": 0,
-      "done": false
+      "done": true
     },
     "FJgKspfut63idi6Qqs4t76EPY5Fbo8nvFgVrpUGTNPce": {
       "lastSig": "2cTHb8Hi2FdtFtMDfu5MF8B2253QeNHdYuaXARJ3Zqt31VjBC95fwALFgocjMLrT49tEFS776HeSVBbuFF2XHXs2",
       "trades": 0,
       "volumeRaw": 0,
-      "done": false
+      "done": true
     },
     "3qMaLhWqog6CqiAbSfQVs1G8uoDrkQaxcMjRYMmaX7a8": {
       "lastSig": "4RZ4FRtvF56THLorMfqhWhBah6gF7JGiymuKAuZxQP8qJe6nttuhChjAsqSYMbxghU1iHR9Wm6JwYwqzjh9uzgwZ",
       "trades": 0,
       "volumeRaw": 0,
-      "done": false
+      "done": true
     },
     "BeCTCq4N6cGfbFZRcGtiAZQqGmb2U6DJLNhrzsxJ2Kbs": {
       "lastSig": "5Rq1f12jNrQYbPdxGi8MnbknUApF248z7vSdhCxPdyiYrwrAn7wUNzqMK2qLfHgMQYqsVTZ1EpXsQToLukrVuvQT",
       "trades": 0,
       "volumeRaw": 0,
-      "done": false
+      "done": true
     },
     "DUKtNQVsFgxfWYiRh9VhGKkfkWYUXvXG9mEhtqmyABdZ": {
       "lastSig": "23ZWuHFkWgc6g4BgPFnLyGFzScWWP1dXUmGbpQ9ZqaraURbX8rLR4DCpBrMvzYR4Ea51aKFFNWuoxrtm3NhAwKn8",
       "trades": 0,
       "volumeRaw": 0,
-      "done": false
+      "done": true
     },
     "DmXx8WWMhkvGHgAHoneVD9d5xeBaEUi1uRtaH99qq1a4": {
       "lastSig": "5b5sgtFu8GY4co5hFiMjViPDN9svD3tPFPh1argFxHc9AE6FL1QK2oSij1vY2Ef6KR8VHbbUxeGUdyGEwHUvjaHB",
@@ -233,6 +233,30 @@
     },
     "5rX9sjJYTvrekKggXuWUfxffu6ZM5xPxui4HGJLTabbP": {
       "lastSig": "49FzqAjyi74yqALP93T65iBkKZAAyB3cbJzgMuoQq9y6iRnP3NiJfrczTEiq6TqyHt4RFLwqHv7ufPJZvPnxMQvN",
+      "trades": 0,
+      "volumeRaw": 0,
+      "done": false
+    },
+    "EysZbCrX8knhP4bs69gFRF7NR39XkKDBMugQRhkEV1QG": {
+      "lastSig": "41SVPVtMpk3GSsnRmJz9oWQkSEntDFxhynmhtMXrL7RhC5TSbZLDMSiD9Z4KhmAfdwewLDZHpKGsvLmK4KGgVQWA",
+      "trades": 0,
+      "volumeRaw": 0,
+      "done": false
+    },
+    "7MHMqBjgTWzWptvmJaDtXjTzAuiznCgDBfU2QRBJVEZ2": {
+      "lastSig": "2pE69Siqvqok1BjTPfMTJ2VFvvL3ThqMELcCmpYdyjmrNKUGvy3NMbGboX4tUsAHJPEWrMe1YQGt8AoawQcFE1Vh",
+      "trades": 0,
+      "volumeRaw": 0,
+      "done": false
+    },
+    "HUv94uahByLhL1JSS1DNwvu8FShmjCg29WMCp8cFZFcs": {
+      "lastSig": "47hYcSZMhNUEZZAgd7J4nVfFqozLy6Z1mVtxRxKf1bJBnas7eU5X5yzYyEJtEaGn43oYMjt5rtApYAZ7TarPLSB3",
+      "trades": 0,
+      "volumeRaw": 0,
+      "done": false
+    },
+    "FVBXeg6FRWchtT3sYsf6LKSqqBJ1Ecq4eVqtjYtC1woo": {
+      "lastSig": "fMrrsoqnupqqPooQaJgzGJynFfqNHeFcL4GTCFmP6eRoeuN6hQhE6Yt7oWuF5XMZErkhRVyRBTjE4UN2sGgqKrT",
       "trades": 0,
       "volumeRaw": 0,
       "done": false
