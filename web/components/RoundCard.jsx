@@ -276,7 +276,7 @@ export default function RoundCard() {
       </div>
 
       {settled ? (
-        <div className="rc-settled">
+        <div className={`rc-settled ${myWin > 0.001 && !claimed ? "won" : ""}`}>
           <div className="rc-result">
             {winner === "yes" ? "▲ YES won" : "▼ NO won"} — opened {fmtPrice(round?.startPrice)}
           </div>

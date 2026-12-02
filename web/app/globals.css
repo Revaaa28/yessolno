@@ -261,3 +261,8 @@ footer a { color: var(--muted); }
 .steps-intro-link { margin: 10px 0 0; }
 .w-yes { color: var(--yes); }
 .w-no { color: var(--no); }
+
+.rc-settled.won .rc-result { animation: winPop 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both; color: var(--yes); }
+@keyframes winPop { from { transform: scale(0.82); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.rc-settled.won .btn-claim { animation: claimPulse 1.6s ease-in-out infinite; }
+@keyframes claimPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(20,241,149,0.45); } 50% { box-shadow: 0 0 0 9px rgba(20,241,149,0); } }
