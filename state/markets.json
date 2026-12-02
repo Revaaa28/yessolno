@@ -313,13 +313,13 @@
       "lastSig": "3GQBNpEum7bXzjFccGwcPPo5twBW2EW8euzTPJaEbaFnHUzRfgqgVgd82H4TptkTb6jZT9f9kKYR3G3twjbMfDwk",
       "trades": 0,
       "volumeRaw": 0,
-      "done": false
+      "done": true
     },
     "3f6yaXbkC8PeSJ4FcQvqJu72GbgvpKgnRoS53vDhKNdQ": {
       "lastSig": "tWmLri9w2uNyhDXP6VBDc8feg5adPjBmHSByNUSM6ErNY2Ed8zfVNkcT1roCDQs3NM3ee86PSWehbE7S3cCDgh6",
       "trades": 0,
       "volumeRaw": 0,
-      "done": false
+      "done": true
     },
     "5rX9sjJYTvrekKggXuWUfxffu6ZM5xPxui4HGJLTabbP": {
       "lastSig": "49FzqAjyi74yqALP93T65iBkKZAAyB3cbJzgMuoQq9y6iRnP3NiJfrczTEiq6TqyHt4RFLwqHv7ufPJZvPnxMQvN",
@@ -367,13 +367,13 @@
       "lastSig": "48RZqwwsMq16bNtRy3HjrCAqwgpsPfBk4v23gVqjzvTPo4Nwc6HKdkw1frZZTpdKZmxvRyp7yXy5ZqGzis3XYgoi",
       "trades": 0,
       "volumeRaw": 0,
-      "done": false
+      "done": true
     },
     "93wBkgD7i4qTRX26DjSPzgKRRzfjRicFdsRcDwWRsWKV": {
       "lastSig": "BmbZjVbwuP2A7mjX8TKZqyeuVjQwAC9NCfHt4hZ9Rk61U2wTZTGhBaxxdf1EDnaHWSwYDq6EWJLkmsumgYAMk1k",
       "trades": 0,
       "volumeRaw": 0,
-      "done": false
+      "done": true
     },
     "Er2nqPGwHcGkkG2fPLFQWypzwQ9iHbnLqsjoU5h6mFNR": {
       "lastSig": "H8yjZKNwwD5c3WE5BTLBbLHwQrBLpvrrQVxfahu3fwQvQPyTPbZUboTbVyzH4C1su1s57kdVyZPADy9T1npQJEA",
@@ -382,7 +382,7 @@
       "done": false
     },
     "6ARv8L4j2ejuEsfyGo8BG6Lc57jGQ5ufQLvdoShXVMqV": {
-      "lastSig": "3Pp84MC44A4DAMDrsRsswqRVrXEZj1JjZukFPALy3qNbkkbkNnf611WuXhaKhYh5X678AGbMA8ENwCJnQRdatEYj",
+      "lastSig": "5pwDpZC5jYdHDzJ5a6z82hkwuEMuX8AjQuPKv2haNiy776fC158EzY3joxJgJsShgkvuVB5S45zF68LgZcvZzdrH",
       "trades": 0,
       "volumeRaw": 0,
       "done": false
