@@ -8,7 +8,7 @@ import { getAssociatedTokenAddressSync } from "@solana/spl-token";
 
 const STORAGE_KEY = "yessolno.burner.v1";
 export const FAUCET_URL = "https://pm-amm-devnet.vercel.app/api/faucet";
-export const DRIP_URL = process.env.NEXT_PUBLIC_DRIP_URL || "";
+export const DRIP_URL = process.env.NEXT_PUBLIC_DRIP_URL || "/api/drip";
 
 export function loadOrCreateBurner() {
   try {

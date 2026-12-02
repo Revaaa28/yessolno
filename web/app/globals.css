@@ -214,3 +214,18 @@ footer a { color: var(--muted); }
 .rc-price.down { animation: pop 0.5s ease; }
 @keyframes pop { 30% { transform: scale(1.035); } }
 .rc-spark .head-dot { animation: pulse 1.6s infinite; }
+
+/* ---- Playable round card ---- */
+.rc-amounts { display: flex; gap: 8px; margin: 12px 0 10px; }
+.chip-amt { flex: 1; padding: 7px 0; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.04); color: #cfe3d8; font: 600 12.5px "Bricolage Grotesque", sans-serif; cursor: pointer; transition: all 0.15s; }
+.chip-amt.on { background: rgba(20,241,149,0.14); border-color: rgba(20,241,149,0.55); color: #fff; }
+.rc-position { margin-top: 12px; font-size: 13px; color: #9fb0c3; }
+.rc-position .w-yes { color: var(--yes); }
+.rc-position .w-no { color: var(--no); }
+.rc-wallet { margin-top: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12.5px; color: #8fa3ba; }
+.mini-btn { padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(153,69,255,0.6); background: rgba(153,69,255,0.14); color: #e6dbff; font: 600 12px "Bricolage Grotesque", sans-serif; cursor: pointer; }
+.rc-settled { margin-top: 12px; }
+.rc-result { font-size: 17px; font-weight: 800; margin-bottom: 10px; }
+.btn-claim { width: 100%; padding: 13px; border: none; border-radius: 14px; background: linear-gradient(90deg, #9945FF, #14F195); color: #06130c; font: 800 15px "Bricolage Grotesque", sans-serif; cursor: pointer; }
+.btn-yes:not(:disabled), .btn-no:not(:disabled) { cursor: pointer; }
+.btn-yes:disabled, .btn-no:disabled { opacity: 0.45; cursor: not-allowed; }
