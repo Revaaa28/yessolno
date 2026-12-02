@@ -486,6 +486,14 @@
       "startPublishTime": 1796204389,
       "endTs": 1796208029,
       "resolvedSide": null
+    },
+    "8y6bA7wcgxK4dp3hQW7s5uDUoXZ59dSfm2DS1RCCm6C8": {
+      "asset": "SOL",
+      "durationSecs": 330,
+      "startPrice": 72.23500148000001,
+      "startPublishTime": 1796204713,
+      "endTs": 1796205057,
+      "resolvedSide": null
     }
   },
   "statsScan": {
@@ -700,7 +708,7 @@
       "done": true
     },
     "3rZe9CSqgJLZZAs1J9EDUNkBbtxVJgsgKtye8AjzpFds": {
-      "lastSig": "26L9ZqhvoVz5eFj41dTAALkhFrfYRTTUk58FpgLv5oUr2iCCGpgEF9Hhtt6GytyDicK4EamaiF14FJDbGpW4HKR5",
+      "lastSig": "4EY2rbT3ptYLixrqC8wA1G8cdfXbf32UY5n2CTR1vVXeYg29HvuLBxJJAdExqKGv58RehB3PqaPKofnbSqD1DJN3",
       "trades": 0,
       "volumeRaw": 0,
       "done": false
@@ -763,7 +771,7 @@
       "lastSig": "2NZmRXiRFgFqwoYwbt46gJhogXrm14GkZ5sE1sfdj5Y9ABovQCQ9aN1hF6W95KgQNCGhiALWEVEonXxa4m3wV5Jd",
       "trades": 0,
       "volumeRaw": 0,
-      "done": false
+      "done": true
     },
     "8orDa1tqG4DNnvuVXEwx8sKFiL2xxSnU1DWnp3btop89": {
       "lastSig": "5XxFixbk9DtqBXzDqNqbov1Cw17SVPQ8B67UWqjSP8n2Hy2bp9RWdKWvvmdAf7MZHAwtv2KkXdD5L32NzLjqnby",
@@ -772,7 +780,7 @@
       "done": true
     },
     "5m47XdAsJKGC6TyQ42CMmmRun2HbsJTwHbP1vWpzmHDo": {
-      "lastSig": "qsDJrdwzQ8VKCcUFJabZuySq73uENTQMAtuMD9bJKf3DtXTtmpB5o6ZexMBf9BXjwmwAatWpMW1DD7No1Aye8hK",
+      "lastSig": "2kP7bHqNHLaPMBnJRQyW9PH1og8ZerFCGMbADU7GfBTWJGLha8Xf9MFxEziaEtjUC8riaV81ME71se35JujmBDdc",
       "trades": 0,
       "volumeRaw": 0,
       "done": false
@@ -791,6 +799,12 @@
     },
     "BQxQSxea4z8pq8tuNzhMvXuUN2o3JwfikDaqU2ieEonj": {
       "lastSig": "5woinDFNm2tY5q17KS3tjYSHBdxs3vDSBxBBFHZmxFQ7xjFsQRnjGQcybAhBxmfrfwaVDaCLwJtmg817jCdDcV3e",
+      "trades": 0,
+      "volumeRaw": 0,
+      "done": false
+    },
+    "8y6bA7wcgxK4dp3hQW7s5uDUoXZ59dSfm2DS1RCCm6C8": {
+      "lastSig": "5pjPxxraJT7ntksmgpnQLxVh4oKBLujKMrv43J4D3rNMyAFsCo4JcEKeuDcetaTfUMEFr2ynujTpvA7KbCtZrgdW",
       "trades": 0,
       "volumeRaw": 0,
       "done": false
