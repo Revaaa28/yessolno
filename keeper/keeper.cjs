@@ -58,6 +58,7 @@ function persistGit() {
   if (!process.env.GITHUB_ACTIONS) return;
   const { execSync } = require("child_process");
   const root = path.join(__dirname, "..");
+  let lastErr = null;
   const run = (c) => execSync(c, { stdio: "pipe", cwd: root });
   try {
     run('git config user.name "yessolno-keeper"');
@@ -66,9 +67,9 @@ function persistGit() {
     try { run('git commit -m "keeper: state update"'); } catch { return; }
     for (let i = 0; i < 3; i++) {
       try { run("git pull --rebase origin master"); run("git push origin HEAD:master"); return; }
-      catch { /* raced another push — rebase and retry */ }
+      catch (e) { lastErr = e; }
     }
-    log("persistGit: push failed after retries (workflow-end commit remains as backstop)");
+    log(`persistGit: push failed after retries (${String(lastErr && lastErr.message || "").slice(0, 200)}) — workflow-end commit remains as backstop`);
   } catch (e) { log(`persistGit error: ${String(e.message).slice(0, 120)}`); }
 }
 
@@ -150,10 +151,13 @@ async function updateStats(conn, keeperPubkey, state) {
         if (hit || sigs.length < 100) break;
         before = sigs[sigs.length - 1].signature;
       }
+      if (firstSig) scan.lastSig = firstSig;
       for (const sig of newSigs.slice(0, 60)) {
+        try {
         const tx = await conn.getTransaction(sig, { maxSupportedTransactionVersion: 0, commitment: "confirmed" });
         if (!tx || !tx.meta) continue;
-        const payer = tx.transaction.message.accountKeys[0].pubkey.toBase58();
+        const k0 = tx.transaction.message.accountKeys[0];
+        const payer = typeof k0 === "string" ? k0 : (k0.pubkey ? k0.pubkey.toBase58() : k0.toBase58());
         if (payer === keeperStr) continue;
         const pre = new Map(), post = new Map();
         for (const b of tx.meta.preTokenBalances || []) if (b.mint === USDC_MINT.toBase58() && b.owner === pda) pre.set(b.accountIndex, BigInt(b.uiTokenAmount.amount));
@@ -161,8 +165,8 @@ async function updateStats(conn, keeperPubkey, state) {
         let delta = 0n;
         for (const [idx, v] of post) delta += v - (pre.get(idx) || 0n);
         if (delta > 0n) { scan.trades++; scan.volumeRaw += Number(delta); }
+        } catch (e) { log(`stats tx ${sig.slice(0, 8)}…: ${String(e.message).slice(0, 80)}`); }
       }
-      if (firstSig) scan.lastSig = firstSig;
       if (rec.resolvedSide && newSigs.length === 0) scan.done = true;
     } catch (e) { log(`stats scan ${pda.slice(0, 8)}…: ${String(e.message).slice(0, 100)}`); }
   }
