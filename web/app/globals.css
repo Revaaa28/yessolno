@@ -229,3 +229,7 @@ footer a { color: var(--muted); }
 .btn-claim { width: 100%; padding: 13px; border: none; border-radius: 14px; background: linear-gradient(90deg, #9945FF, #14F195); color: #06130c; font: 800 15px "Bricolage Grotesque", sans-serif; cursor: pointer; }
 .btn-yes:not(:disabled), .btn-no:not(:disabled) { cursor: pointer; }
 .btn-yes:disabled, .btn-no:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.top-actions { display: inline-flex; align-items: center; gap: 8px; }
+.btn-ghost { padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.04); color: #dbe7f3; font: 600 13px "Bricolage Grotesque", sans-serif; cursor: pointer; }
+.btn-ghost:hover { border-color: rgba(20,241,149,0.5); }

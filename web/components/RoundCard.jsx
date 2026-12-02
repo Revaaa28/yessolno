@@ -3,9 +3,10 @@ import { useEffect, useRef, useState } from "react";
 import { PublicKey } from "@solana/web3.js";
 import { FEEDS, readPythPrice } from "../lib/pyth";
 import { loadOrCreateBurner, claimFaucet, claimDrip, musdcBalance } from "../lib/burner";
+import { useWallet } from "@lazorkit/wallet";
 import {
-  makeConnection, makeClient, fetchLiveRound, marketState, quoteBuy,
-  fetchPositions, MOCK_USDC_MINT,
+  makeConnection, makeClient, readOnlyClient, fetchLiveRound, marketState, quoteBuy,
+  fetchPositions, buildSmartSwap, buildSmartClaim, MOCK_USDC_MINT,
 } from "../lib/game";
 
 const AMOUNTS = [5, 10, 25];
@@ -36,18 +37,24 @@ export default function RoundCard() {
   const [msg, setMsg] = useState("");
   const [claimed, setClaimed] = useState(false);
 
+  const lz = useWallet();
+  const smartPk = lz.isConnected && lz.vaultPubkey ? lz.vaultPubkey : null;
   const connRef = useRef(null);
   const clientRef = useRef(null);
+  const roRef = useRef(null);
   const kpRef = useRef(null);
+  const activeRef = useRef(null);
+  const lzRef = useRef(null);
+  lzRef.current = lz;
   const prevPrice = useRef(null);
   const roundPkRef = useRef(null);
 
   async function refreshWallet() {
-    const conn = connRef.current, kp = kpRef.current;
-    if (!conn || !kp) return;
+    const conn = connRef.current, owner = activeRef.current;
+    if (!conn || !owner) return;
     const [m, s] = await Promise.all([
-      musdcBalance(conn, MOCK_USDC_MINT, kp.publicKey),
-      conn.getBalance(kp.publicKey).catch(() => 0),
+      musdcBalance(conn, MOCK_USDC_MINT, owner),
+      conn.getBalance(owner).catch(() => 0),
     ]);
     setMusdc(m);
     setSol(s / 1e9);
@@ -69,7 +76,7 @@ export default function RoundCard() {
       const m = await client.fetchMarket(pk);
       const st = marketState(m);
       setMkt(st);
-      setPos(await fetchPositions(conn, client, pk, kp.publicKey));
+      setPos(await fetchPositions(conn, client, pk, activeRef.current || kp.publicKey));
       if (st.winningSide !== 0) {
         // settled — the next poll will pick up the next round
         roundPkRef.current = pk; // keep showing the settled card until a new round is live
@@ -80,7 +87,9 @@ export default function RoundCard() {
   useEffect(() => {
     connRef.current = makeConnection();
     kpRef.current = loadOrCreateBurner();
+    activeRef.current = kpRef.current.publicKey;
     clientRef.current = makeClient(connRef.current, kpRef.current);
+    roRef.current = readOnlyClient(connRef.current);
     let stop = false;
     async function tickPrice() {
       try {
@@ -110,6 +119,18 @@ export default function RoundCard() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Switch the active wallet when a passkey wallet connects/disconnects.
+  const smartStr = smartPk ? smartPk.toBase58() : "";
+  useEffect(() => {
+    if (!kpRef.current) return;
+    activeRef.current = smartPk || kpRef.current.publicKey;
+    setClaimed(false);
+    refreshWallet();
+    refreshMarket();
+    if (smartPk) setMsg("Passkey wallet connected — playing with your smart wallet.");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [smartStr]);
+
   // When the current round settles, look for the next one after a short pause.
   useEffect(() => {
     if (!mkt || mkt.winningSide === 0) return;
@@ -128,15 +149,15 @@ export default function RoundCard() {
   }, [mkt?.winningSide]);
 
   async function ensureFunds() {
-    const kp = kpRef.current;
+    const owner = activeRef.current || kpRef.current.publicKey;
     let s = sol, m = musdc;
     if (s != null && s < 0.002) {
       setMsg("Topping up fee SOL…");
-      await claimDrip(kp.publicKey).catch(() => {});
+      await claimDrip(owner).catch(() => {});
     }
     if (m != null && m < amount) {
       setMsg("Claiming 1,000 play mUSDC from the faucet…");
-      await claimFaucet(kp.publicKey).catch(() => {});
+      await claimFaucet(owner).catch(() => {});
     }
     await refreshWallet();
   }
@@ -148,16 +169,21 @@ export default function RoundCard() {
     setMsg("");
     try {
       await ensureFunds();
-      const m = await client.fetchMarket(pk);
-      const st = marketState(m);
-      if (st.winningSide !== 0 || st.endTs <= nowS()) throw new Error("round closed");
-      const q = quoteBuy(st, side, amount);
       const before = side === "yes" ? pos.yes : pos.no;
-      try {
-        await client.send.swap(pk, side === "yes" ? "usdcToYes" : "usdcToNo", q.amountIn, q.minOut);
-      } catch { /* browser confirmation can lag — positions below are the truth */ }
+      if (smartPk) {
+        const built = await buildSmartSwap(connRef.current, roRef.current, pk, smartPk, side, amount);
+        await lzRef.current.signAndSendTransaction({ instructions: built.instructions });
+      } else {
+        const m = await client.fetchMarket(pk);
+        const st = marketState(m);
+        if (st.winningSide !== 0 || st.endTs <= nowS()) throw new Error("round closed");
+        const q = quoteBuy(st, side, amount);
+        try {
+          await client.send.swap(pk, side === "yes" ? "usdcToYes" : "usdcToNo", q.amountIn, q.minOut);
+        } catch { /* browser confirmation can lag — positions below are the truth */ }
+      }
       await new Promise((r) => setTimeout(r, 2500));
-      const p2 = await fetchPositions(connRef.current, client, pk, kpRef.current.publicKey);
+      const p2 = await fetchPositions(connRef.current, client, pk, activeRef.current || kpRef.current.publicKey);
       setPos(p2);
       await refreshWallet();
       const got = (side === "yes" ? p2.yes : p2.no) - before;
@@ -176,7 +202,12 @@ export default function RoundCard() {
     if (!client || !pk || busy) return;
     setBusy("claim");
     try {
-      try { await client.send.claimWinnings(pk); } catch { /* verify below */ }
+      if (smartPk) {
+        const ixs = await buildSmartClaim(connRef.current, roRef.current, pk, smartPk);
+        await lzRef.current.signAndSendTransaction({ instructions: ixs });
+      } else {
+        try { await client.send.claimWinnings(pk); } catch { /* verify below */ }
+      }
       await new Promise((r) => setTimeout(r, 2500));
       await refreshWallet();
       await refreshMarket();
@@ -284,20 +315,20 @@ export default function RoundCard() {
       )}
 
       <div className="rc-wallet">
-        <span>Play wallet: {musdc == null ? "…" : `${musdc.toLocaleString("en-US")} mUSDC`} · {sol == null ? "…" : `${sol.toFixed(3)} SOL`}</span>
+        <span>{smartPk ? "Passkey wallet" : "Play wallet"}: {musdc == null ? "…" : `${musdc.toLocaleString("en-US")} mUSDC`} · {sol == null ? "…" : `${sol.toFixed(3)} SOL`}</span>
         {musdc != null && musdc < amount && (
-          <button type="button" className="mini-btn" onClick={async () => { setMsg("Claiming faucet…"); await claimFaucet(kpRef.current.publicKey).catch(() => {}); await refreshWallet(); setMsg(""); }}>
+          <button type="button" className="mini-btn" onClick={async () => { setMsg("Claiming faucet…"); await claimFaucet(activeRef.current || kpRef.current.publicKey).catch(() => {}); await refreshWallet(); setMsg(""); }}>
             Get 1,000 mUSDC
           </button>
         )}
         {sol != null && sol < 0.002 && (
-          <button type="button" className="mini-btn" onClick={async () => { setMsg("Topping up fee SOL…"); await claimDrip(kpRef.current.publicKey).catch(() => {}); await refreshWallet(); setMsg(""); }}>
+          <button type="button" className="mini-btn" onClick={async () => { setMsg("Topping up fee SOL…"); await claimDrip(activeRef.current || kpRef.current.publicKey).catch(() => {}); await refreshWallet(); setMsg(""); }}>
             Get fee SOL
           </button>
         )}
       </div>
 
-      <div className="rc-note">{msg || (live ? "No wallet install — a play wallet was created in your browser." : round ? "Settling…" : "Waiting for the keeper's next round…")}</div>
+      <div className="rc-note">{msg || (live ? smartPk ? "Settled by Pyth. Your passkey wallet signs each trade." : "No wallet install — a play wallet was created in your browser." : round ? "Settling…" : "Waiting for the keeper's next round…")}</div>
     </div>
   );
 }

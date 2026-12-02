@@ -3,6 +3,7 @@ import RoundCard from "../components/RoundCard";
 import Reveal from "../components/Reveal";
 import Ticker from "../components/Ticker";
 import Stats from "../components/Stats";
+import PasskeyButton from "../components/PasskeyButton";
 
 const STEPS = [
   {
@@ -62,7 +63,10 @@ export default function Home() {
 
       <header className="topbar">
         <Logo />
-        <a href="#play"><button className="btn-pill" type="button">Start playing</button></a>
+        <div className="top-actions">
+          <PasskeyButton />
+          <a href="#play"><button className="btn-pill" type="button">Start playing</button></a>
+        </div>
       </header>
 
       <main>

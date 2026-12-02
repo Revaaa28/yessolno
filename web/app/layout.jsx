@@ -1,4 +1,5 @@
 import "./globals.css";
+import Providers from "../components/Providers";
 
 export const metadata = {
   title: "YesSOLNo — SOL, up or down? Call it. Every 5 minutes.",
@@ -17,7 +18,7 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
       </head>
-      <body>{children}</body>
+      <body><Providers>{children}</Providers></body>
     </html>
   );
 }

@@ -4,7 +4,7 @@
 // (estimateSwapOutput on amountIn * 0.98, minOut at 99%), HTTP-friendly polling.
 import { AnchorProvider, Wallet } from "@anchor-lang/core";
 import { Connection, PublicKey } from "@solana/web3.js";
-import { getAssociatedTokenAddressSync } from "@solana/spl-token";
+import { getAssociatedTokenAddressSync, createAssociatedTokenAccountInstruction } from "@solana/spl-token";
 import { PmAmmClient, estimateSwapOutput, i80f48ToNumber, priceFromReserves } from "@pm-amm/sdk";
 
 export const RPC_URL = "https://api.devnet.solana.com";
@@ -68,7 +68,7 @@ export function quoteBuy(state, side, amountUsdc) {
 
 export async function tokenBalance(conn, mint, owner) {
   try {
-    const ata = getAssociatedTokenAddressSync(mint, owner);
+    const ata = getAssociatedTokenAddressSync(mint, owner, true);
     const v = await conn.getTokenAccountBalance(ata);
     return Number(v.value.uiAmount || 0);
   } catch { return 0; }
@@ -80,4 +80,42 @@ export async function fetchPositions(conn, client, marketPk, owner) {
     tokenBalance(conn, client.noMint(marketPk), owner),
   ]);
   return { yes, no };
+}
+
+export function readOnlyClient(conn) {
+  return PmAmmClient.readOnly(conn, PM_AMM_PROGRAM_ID, MOCK_USDC_MINT);
+}
+
+// ATA prelude for a smart-wallet (PDA) owner: creates any missing token
+// accounts, paid by the owner itself through LazorKit's execute path.
+// Proven chain-valid by the Q2 spike (simulation success, 471,685 CU).
+export async function ataPrelude(conn, client, marketPk, owner) {
+  const mints = [MOCK_USDC_MINT, client.yesMint(marketPk), client.noMint(marketPk)];
+  const ixs = [];
+  for (const mint of mints) {
+    const ata = getAssociatedTokenAddressSync(mint, owner, true);
+    const info = await conn.getAccountInfo(ata);
+    if (!info) ixs.push(createAssociatedTokenAccountInstruction(owner, ata, owner, mint));
+  }
+  return ixs;
+}
+
+export async function buildSmartSwap(conn, client, marketPk, owner, side, amountUsdc) {
+  const m = await client.fetchMarket(marketPk);
+  const st = marketState(m);
+  if (st.winningSide !== 0 || st.endTs <= Math.floor(Date.now() / 1000)) throw new Error("round closed");
+  const q = quoteBuy(st, side, amountUsdc);
+  const swapIx = await client.ix.swap({
+    signer: owner, market: marketPk,
+    direction: side === "yes" ? "usdcToYes" : "usdcToNo",
+    amountIn: q.amountIn, minOutput: q.minOut,
+  });
+  const prelude = await ataPrelude(conn, client, marketPk, owner);
+  return { instructions: [...prelude, ...(Array.isArray(swapIx) ? swapIx : [swapIx])], quote: q, state: st };
+}
+
+export async function buildSmartClaim(conn, client, marketPk, owner) {
+  const claimIx = await client.ix.claimWinnings({ signer: owner, market: marketPk });
+  const prelude = await ataPrelude(conn, client, marketPk, owner);
+  return [...prelude, ...(Array.isArray(claimIx) ? claimIx : [claimIx])];
 }

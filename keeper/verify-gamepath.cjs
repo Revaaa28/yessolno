@@ -2,7 +2,7 @@ const { Connection, PublicKey, Keypair } = require("@solana/web3.js");
 const { AnchorProvider, Wallet } = require("@anchor-lang/core");
 const { PmAmmClient, estimateSwapOutput, i80f48ToNumber, priceFromReserves } = require("@pm-amm/sdk");
 (async () => {
-  const res = await fetch("https://cdn.jsdelivr.net/gh/Revaaa28/yessolno@master/state/markets.json");
+  const res = await fetch("https://api.github.com/repos/Revaaa28/yessolno/contents/state/markets.json?ref=master", { headers: { accept: "application/vnd.github.raw+json" } });
   const state = await res.json();
   const now = Math.floor(Date.now() / 1000);
   const open = Object.entries(state.markets).map(([pda, m]) => ({ pda, ...m }))

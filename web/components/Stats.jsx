@@ -35,7 +35,7 @@ function Counter({ value, suffix }) {
 export default function Stats() {
   const [stats, setStats] = useState(null);
   useEffect(() => {
-    fetch(`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/stats.json`)
+    fetch("https://api.github.com/repos/Revaaa28/yessolno/contents/state/stats.json?ref=master", { headers: { accept: "application/vnd.github.raw+json" } }).catch(() => fetch(`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/stats.json`))
       .then((r) => r.json())
       .then(setStats)
       .catch(() => setStats(null));
