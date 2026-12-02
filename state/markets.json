@@ -2426,6 +2426,14 @@
       "startPublishTime": 1796251797,
       "endTs": 1796252722,
       "resolvedSide": null
+    },
+    "DzkoCTwcs6rkvNjdxWaTKVQjYUP3xPpVtYYmxMcgNUEc": {
+      "asset": "BTC",
+      "durationSecs": 3600,
+      "startPrice": 59180.4,
+      "startPublishTime": 1796252109,
+      "endTs": 1796255729,
+      "resolvedSide": null
     }
   },
   "statsScan": {
@@ -3816,7 +3824,7 @@
       "done": true
     },
     "EYhQvEQ81gZdGZAPp1MfURFBFsV1EXwtFLJAKpXbfF29": {
-      "lastSig": "3rKKgwnA8Am5A1CSH8LuTytjjaRLs4di1jCnSFZkoA7rxifuG7nNwgKEwGvaLov25mkqPfFc8zbeTcLnjeJxteRS",
+      "lastSig": "2RtzwJTd5g8j39LqRsuixNB1kqXj8dVHhtpDSsF8s26w3V16ouKzTRGnNqGuHZMhb86bn7jK9bXCYg9V4bCXmuK6",
       "trades": 0,
       "volumeRaw": 0,
       "done": false
@@ -3870,7 +3878,7 @@
       "done": true
     },
     "9k3vuzGpTn1KhH6RQvoVsdnfT4FnkWNe2MsZgu5tpapd": {
-      "lastSig": "3uKzGqno96bxXwhKxybyUpC4z6HPxNP3E9L7PuTSKc1YhXChqKh81EKgMTHwSVsGN9VRAhpR2hQgai5umLg5vwWy",
+      "lastSig": "3Yr5WFaDL6SwiYb2V6DCGsahPWrjxuRCEDt3virM1UUspb64QVmiBS341wciVJt7fryFFqCj2C13prGQkhbdcSYD",
       "trades": 0,
       "volumeRaw": 0,
       "done": false
@@ -3879,7 +3887,7 @@
       "lastSig": "2nk1FdXWbksX7HbEWPSG92gX3ZQhDGtvg2z63pEGUVS5n7exGckvPA7wjjmfjbCj3sA4wjwq1MmZwv9cUuhTFNMz",
       "trades": 0,
       "volumeRaw": 0,
-      "done": false
+      "done": true
     },
     "5yQnNbYQGVv5vUfafzGwBE2rfgF7YYyWQYu2yhnjuwxj": {
       "lastSig": "3m1f1UzbeafNrUoxsRrbcxQtHb7NEGuh5j2VdHMvP2Kh1tuFo6jCZVTQ1VonfaN34KBqj9tHoe7zxd5S46gjPRx7",
@@ -3895,6 +3903,12 @@
     },
     "5rWVWc6XfLoV56zYo9adaYz76TL2CzV8wyZSpu8jG8aT": {
       "lastSig": "59eF8FgmsaFhLe46JmMwiC4FcnVW6QLsZsY8D9HkVzFuYdcGtHZZHWNbWrmfE1X43mQPPSAt5mCNHxUEoDfUWcU5",
+      "trades": 0,
+      "volumeRaw": 0,
+      "done": false
+    },
+    "DzkoCTwcs6rkvNjdxWaTKVQjYUP3xPpVtYYmxMcgNUEc": {
+      "lastSig": "RAkDgcYUx4CjsLkwzzZoWEdhvztcKAu98zH4wBwB49isK7g4VJ7twqUPw92DHyNWFeiQfbPeMH76HNNkrQd6anB",
       "trades": 0,
       "volumeRaw": 0,
       "done": false
