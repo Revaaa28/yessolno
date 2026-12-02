@@ -35,7 +35,7 @@ function Counter({ value, suffix }) {
 export default function Stats() {
   const [stats, setStats] = useState(null);
   useEffect(() => {
-    fetch("/stats.json")
+    fetch(`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/stats.json`)
       .then((r) => r.json())
       .then(setStats)
       .catch(() => setStats(null));
