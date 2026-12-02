@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.env*
+*.json.keypair
+devnet-wallet.json
+keeper-wallet.json
+*-wallet.json
+state/*
+!state/markets.json
+*.log
+.DS_Store
