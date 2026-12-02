@@ -233,3 +233,31 @@ footer a { color: var(--muted); }
 .top-actions { display: inline-flex; align-items: center; gap: 8px; }
 .btn-ghost { padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.04); color: #dbe7f3; font: 600 13px "Bricolage Grotesque", sans-serif; cursor: pointer; }
 .btn-ghost:hover { border-color: rgba(20,241,149,0.5); }
+
+/* ---- Onboarding ---- */
+.ob-overlay { position: fixed; inset: 0; z-index: 60; background: rgba(4, 6, 10, 0.78); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 18px; animation: obIn 0.25s ease both; }
+@keyframes obIn { from { opacity: 0; } to { opacity: 1; } }
+.ob-card { position: relative; width: 100%; max-width: 400px; background: #0d1219; border: 1px solid var(--border); border-radius: 22px; padding: 26px 22px 20px; overflow: hidden; }
+.ob-skip { position: absolute; top: 12px; right: 14px; z-index: 2; background: none; border: none; color: #8fa3ba; font: 600 13px "Bricolage Grotesque", sans-serif; cursor: pointer; }
+.ob-track { display: flex; transition: transform 0.38s cubic-bezier(0.22, 0.9, 0.3, 1); }
+.ob-slide { flex: 0 0 100%; padding: 6px 2px 0; }
+.ob-visual { min-height: 132px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; margin-bottom: 16px; }
+.ob-visual .coin.big { width: 74px; height: 74px; font-size: 30px; }
+.ob-mini-actions { display: flex; gap: 8px; }
+.ob-yes, .ob-no { padding: 7px 14px; border-radius: 10px; font: 700 13px "Bricolage Grotesque", sans-serif; }
+.ob-yes { background: rgba(20,241,149,0.14); color: var(--yes); border: 1px solid rgba(20,241,149,0.4); }
+.ob-no { background: rgba(255,92,92,0.12); color: var(--no); border: 1px solid rgba(255,92,92,0.4); }
+.ob-receipt { align-items: stretch; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; gap: 8px; }
+.ob-row { display: flex; justify-content: space-between; font-size: 14px; color: #9fb0c3; }
+.ob-row b { color: #fff; }
+.ob-stamp { margin-top: 4px; text-align: center; font: 800 11px "Bricolage Grotesque", sans-serif; letter-spacing: 0.14em; color: var(--yes); }
+.ob-claim { margin-top: 4px; text-align: center; padding: 10px; border-radius: 10px; background: linear-gradient(90deg, #9945FF, #14F195); color: #06130c; font: 800 14px "Bricolage Grotesque", sans-serif; }
+.ob-note-sm { text-align: center; font-size: 12px; color: #8fa3ba; }
+.ob-title { font-size: 24px; font-weight: 800; margin: 0 0 8px; }
+.ob-body { color: #b8c7d9; font-size: 15px; line-height: 1.5; margin: 0 0 18px; min-height: 66px; }
+.ob-dots { display: flex; gap: 6px; justify-content: center; margin-bottom: 14px; }
+.ob-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.18); }
+.ob-dot.on { background: var(--yes); }
+.steps-intro-link { margin: 10px 0 0; }
+.w-yes { color: var(--yes); }
+.w-no { color: var(--no); }

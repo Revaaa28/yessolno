@@ -4,6 +4,7 @@ import Reveal from "../components/Reveal";
 import Ticker from "../components/Ticker";
 import Stats from "../components/Stats";
 import PasskeyButton from "../components/PasskeyButton";
+import Onboarding, { IntroButton } from "../components/Onboarding";
 
 const STEPS = [
   {
@@ -102,6 +103,7 @@ export default function Home() {
           <Reveal>
           <div className="kicker">How it works</div>
           <h2>Three steps. No wallet install.</h2>
+          <p className="steps-intro-link"><IntroButton /></p>
           <div className="steps">
             {STEPS.map((s) => (
               <div className="step" key={s.n}>
@@ -167,6 +169,7 @@ export default function Home() {
           <a href="#play"><button className="btn-pill btn-big" type="button">Start playing</button></a>
         </section>
       </main>
+      <Onboarding />
 
       <footer>
         YesSOLNo — built for the Solana Perps &amp; Prediction Markets Hackathon.
