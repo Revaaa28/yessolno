@@ -1637,7 +1637,9 @@
       "startPrice": 72.06891959000001,
       "startPublishTime": 1796232317,
       "endTs": 1796233221,
-      "resolvedSide": null
+      "resolvedSide": "yes",
+      "endPrice": 72.18000119,
+      "endPublishTime": 1796233499
     },
     "7KZ8Q65gSjV4rsdfcvbbAPFWUFYu1wUabXpgCThw1UfV": {
       "asset": "SOL",
