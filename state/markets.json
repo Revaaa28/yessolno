@@ -943,13 +943,13 @@
       "lastSig": "5hfohpTD9NYb8Z5RwNfoRQR2StrN3cQ6kvrjC4EfDx5ayjVZC3nHba6CwZhgSFrvrQ1Bg9ULnEbo76GXt5VMnN8z",
       "trades": 0,
       "volumeRaw": 0,
-      "done": false
+      "done": true
     },
     "AcegTcBgsWdWskoYNfc2xMNnDSV2QXjxJMmFi6aK852q": {
       "lastSig": "5ZEtUSZoubBBFP1rydndxSk9Ftu9A5fuTiHiME2VeC2MwMRTSCeQfX8xhnsyJ8VZi9f5FRJ3XpWSWnvqvyTc11hE",
       "trades": 0,
       "volumeRaw": 0,
-      "done": false
+      "done": true
     },
     "3hJnxvEEkDbcfpn13qU2Jp3FZtRPMJEpDQzcPRM6N3AY": {
       "lastSig": "2GQbzvJQUgdDC1txy7xA1HbedXnMk1oKyM8wQ7qK3CSU3VqUqFbpPt9SxS6u9XK8tLiUqQRu83yj1hvFFNwfTNor",
