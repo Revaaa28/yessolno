@@ -61,6 +61,7 @@ export default function RoundCard() {
   return (
     <div className="round-card">
       <div className="rc-head">
+        <span className="coin" aria-hidden="true"><span className="coin-inner"><span className="coin-face coin-front">▲</span><span className="coin-face coin-back">▼</span></span></span>
         <span className="rc-pair">SOL / USD</span>
         <span className="rc-live"><span className="dot" /> LIVE · PYTH</span>
       </div>
@@ -78,6 +79,7 @@ export default function RoundCard() {
           <>
             <polygon points={`0,36 ${pts} 100,36`} fill="url(#sparkFill)" />
             <polyline points={pts} fill="none" stroke="#14F195" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
+            <circle className="head-dot" cx="100" cy={34 - ((history[history.length - 1] - min) / (max - min || 1)) * 30} r="2.4" fill="#14F195" />
           </>
         )}
       </svg>
@@ -86,7 +88,7 @@ export default function RoundCard() {
         <svg className="rc-ring" viewBox="0 0 44 44" aria-hidden="true">
           <circle cx="22" cy="22" r="19" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="4" />
           <circle cx="22" cy="22" r="19" fill="none" stroke="#14F195" strokeWidth="4" strokeLinecap="round"
-            strokeDasharray={`${ringPct * 119.4} 119.4`} transform="rotate(-90 22 22)" />
+            className="progress" strokeDasharray={`${ringPct * 119.4} 119.4`} transform="rotate(-90 22 22)" />
         </svg>
         <div>
           <div className="rc-timer">{fmtClock(secsLeft)}</div>

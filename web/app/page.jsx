@@ -1,5 +1,7 @@
 import Logo from "../components/Logo";
 import RoundCard from "../components/RoundCard";
+import Reveal from "../components/Reveal";
+import Ticker from "../components/Ticker";
 import Stats from "../components/Stats";
 
 const STEPS = [
@@ -90,7 +92,10 @@ export default function Home() {
           </div>
         </section>
 
+        <Ticker />
+
         <section className="section">
+          <Reveal>
           <div className="kicker">How it works</div>
           <h2>Three steps. No wallet install.</h2>
           <div className="steps">
@@ -102,9 +107,11 @@ export default function Home() {
               </div>
             ))}
           </div>
+          </Reveal>
         </section>
 
         <section className="section">
+          <Reveal>
           <h2>Everything a round needs.</h2>
           <div className="grid">
             {FEATURES.map((f) => (
@@ -114,11 +121,13 @@ export default function Home() {
               </div>
             ))}
           </div>
+          </Reveal>
         </section>
 
         <Stats />
 
         <section className="section">
+          <Reveal>
           <h2>Honest note.</h2>
           <div className="honest">
             <p>
@@ -131,9 +140,11 @@ export default function Home() {
               anyone to check.
             </p>
           </div>
+          </Reveal>
         </section>
 
         <section className="section">
+          <Reveal>
           <h2>Questions.</h2>
           <div className="faq">
             {FAQ.map((f) => (
@@ -143,6 +154,7 @@ export default function Home() {
               </details>
             ))}
           </div>
+          </Reveal>
         </section>
 
         <section className="final-cta">
