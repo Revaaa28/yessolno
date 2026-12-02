@@ -12,8 +12,11 @@ export const PM_AMM_PROGRAM_ID = new PublicKey("GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3G
 export const MOCK_USDC_MINT = new PublicKey("3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ");
 
 const STATE_URLS = [
-  "https://cdn.jsdelivr.net/gh/Revaaa28/yessolno@master/state/markets.json",
+  // GitHub API serves the file near-fresh; the CDNs below cache for minutes,
+  // which is an eternity for a 5-minute round — they are only fallbacks.
+  "https://api.github.com/repos/Revaaa28/yessolno/contents/state/markets.json?ref=master",
   "https://raw.githubusercontent.com/Revaaa28/yessolno/master/state/markets.json",
+  "https://cdn.jsdelivr.net/gh/Revaaa28/yessolno@master/state/markets.json",
 ];
 
 export function makeConnection() {
@@ -32,7 +35,7 @@ export async function fetchLiveRound(nowSecs) {
   let state = null;
   for (const url of STATE_URLS) {
     try {
-      const res = await fetch(url, { cache: "no-store" });
+      const res = await fetch(url, { cache: "no-store", headers: { accept: "application/vnd.github.raw+json" } });
       if (res.ok) { state = await res.json(); break; }
     } catch { /* try the next mirror */ }
   }

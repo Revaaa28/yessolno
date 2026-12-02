@@ -58,5 +58,7 @@ jobs:
           if ! git diff --quiet -- state/markets.json; then
             git add state/markets.json
             git commit -m "keeper: state update"
-            git push
+            for i in 1 2 3; do
+              git pull --rebase origin master && git push origin HEAD:master && break
+            done
           fi

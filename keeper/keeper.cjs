@@ -51,6 +51,27 @@ function saveState(state) {
   fs.renameSync(tmp, STATE_PATH);
 }
 
+// In GitHub Actions, commit state back IMMEDIATELY (not only in the workflow's
+// final step): a lost end-of-run commit orphans markets — their Pyth start
+// price exists only in this file. Rebase + retry absorbs races with other pushes.
+function persistGit() {
+  if (!process.env.GITHUB_ACTIONS) return;
+  const { execSync } = require("child_process");
+  const root = path.join(__dirname, "..");
+  const run = (c) => execSync(c, { stdio: "pipe", cwd: root });
+  try {
+    run('git config user.name "yessolno-keeper"');
+    run('git config user.email "keeper@yessolno.invalid"');
+    run("git add state/markets.json");
+    try { run('git commit -m "keeper: state update"'); } catch { return; }
+    for (let i = 0; i < 3; i++) {
+      try { run("git pull --rebase origin master"); run("git push origin HEAD:master"); return; }
+      catch { /* raced another push — rebase and retry */ }
+    }
+    log("persistGit: push failed after retries (workflow-end commit remains as backstop)");
+  } catch (e) { log(`persistGit error: ${String(e.message).slice(0, 120)}`); }
+}
+
 // Race a send against a timeout; null means "unknown — verify from chain".
 async function sendRaced(label, promise, ms = 45000) {
   let timer;
@@ -137,6 +158,9 @@ async function pass(client, conn, keeperPubkey, state) {
     else log(`resolve ${pda.slice(0, 8)}…: not yet resolved on chain — will retry next pass`);
   }
 
+  saveState(state);
+  persistGit();
+
   // --- create rounds for series with no live market -------------------------
   for (const series of config.SERIES) {
     const sLabel = series.label || durationLabel(series.durationSecs);
@@ -180,6 +204,7 @@ async function pass(client, conn, keeperPubkey, state) {
   }
 
   saveState(state);
+  persistGit();
   log(`pass done: ${JSON.stringify(summary)}`);
   return summary;
 }
