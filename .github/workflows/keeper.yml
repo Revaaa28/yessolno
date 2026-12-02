@@ -1,0 +1,59 @@
+name: yessolno-keeper
+
+# One keeper pass per run: create rounds that are due, resolve matured ones.
+# State (opening prices per market) persists by committing state/markets.json
+# back to the repo. GitHub cron is best-effort — a missed run only delays a
+# round; the keeper reconciles from chain state on the next pass.
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch: {}
+
+concurrency:
+  group: yessolno-keeper
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  keeper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install keeper deps
+        working-directory: keeper
+        run: npm install --no-audit --no-fund
+
+      - name: Write keeper keypair from secret
+        run: |
+          printf '%s' '${{ secrets.KEEPER_KEYPAIR_JSON }}' > keeper/keeper-wallet.json
+          chmod 600 keeper/keeper-wallet.json
+
+      - name: Run one keeper pass
+        working-directory: keeper
+        env:
+          KEEPER_KEYPAIR_PATH: ${{ github.workspace }}/keeper/keeper-wallet.json
+          RPC_URL: ${{ secrets.RPC_URL }}
+        run: node keeper.cjs
+
+      - name: Remove keypair
+        if: always()
+        run: rm -f keeper/keeper-wallet.json
+
+      - name: Commit state back
+        run: |
+          git config user.name "yessolno-keeper"
+          git config user.email "keeper@yessolno.invalid"
+          if ! git diff --quiet -- state/markets.json; then
+            git add state/markets.json
+            git commit -m "keeper: state update"
+            git push
+          fi
