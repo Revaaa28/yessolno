@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import { PublicKey } from "@solana/web3.js";
 import { FEEDS, readPythPrice } from "../lib/pyth";
 import { loadOrCreateBurner, claimFaucet, claimDrip, musdcBalance } from "../lib/burner";
-import { useWallet } from "@lazorkit/wallet";
 import {
   makeConnection, makeClient, readOnlyClient, fetchLiveRound, marketState, quoteBuy,
   fetchPositions, buildSmartSwap, buildSmartClaim, MOCK_USDC_MINT,
@@ -37,7 +36,10 @@ export default function RoundCard() {
   const [msg, setMsg] = useState("");
   const [claimed, setClaimed] = useState(false);
 
-  const lz = useWallet();
+  // Passkey (LazorKit) live connect is paused — its SDK provider render-loops
+  // on mount (React #185, bisected 2026-12-02). Disconnected shim keeps the
+  // smart-wallet code paths inert; the guest burner is the active wallet.
+  const lz = { isConnected: false, vaultPubkey: null, signAndSendTransaction: async () => { throw new Error("passkey unavailable"); } };
   const smartPk = lz.isConnected && lz.vaultPubkey ? lz.vaultPubkey : null;
   const connRef = useRef(null);
   const clientRef = useRef(null);
@@ -48,6 +50,8 @@ export default function RoundCard() {
   lzRef.current = lz;
   const prevPrice = useRef(null);
   const roundPkRef = useRef(null);
+  const roundRef = useRef(null);
+  roundRef.current = round;
 
   async function refreshWallet() {
     const conn = connRef.current, owner = activeRef.current;
@@ -110,10 +114,8 @@ export default function RoundCard() {
     const idPrice = setInterval(tickPrice, 10000);
     const idMkt = setInterval(() => { refreshMarket(); refreshWallet(); }, 12000);
     const idClock = setInterval(() => {
-      setRound((r) => {
-        if (r) setSecsLeft(r.endTs - nowS());
-        return r;
-      });
+      const r = roundRef.current;
+      if (r) setSecsLeft(r.endTs - nowS());
     }, 250);
     return () => { stop = true; clearInterval(idPrice); clearInterval(idMkt); clearInterval(idClock); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
