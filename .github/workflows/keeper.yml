@@ -28,6 +28,9 @@ jobs:
         with:
           node-version: "20"
 
+      - name: Install shared deps (repo root — shared/config.cjs resolves from here)
+        run: npm install --no-audit --no-fund
+
       - name: Install keeper deps
         working-directory: keeper
         run: npm install --no-audit --no-fund

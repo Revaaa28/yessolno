@@ -1,15 +1,9 @@
 {
   "name": "yessolno",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "private": true,
+  "version": "0.1.0",
+  "description": "YesSOLNo — micro prediction markets on pm-AMM with a Pyth oracle keeper",
   "dependencies": {
-    "@solana/web3.js": "^1.99.0"
+    "@solana/web3.js": "1.99.0"
   }
 }
