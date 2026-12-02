@@ -63,14 +63,18 @@ function persistGit() {
   try {
     run('git config user.name "yessolno-keeper"');
     run('git config user.email "keeper@yessolno.invalid"');
-    // actions/checkout leaves the workspace in detached HEAD — pull --rebase
-    // refuses there. Put the state commit on a real local branch first.
-    run("git checkout -B master origin/master");
     run("git add state/markets.json state/stats.json");
     try { run('git commit -m "keeper: state update"'); } catch { return; }
     for (let i = 0; i < 3; i++) {
-      try { run("git pull --rebase origin master"); run("git push origin HEAD:master"); return; }
-      catch (e) { lastErr = e; }
+      try {
+        // Detached HEAD (actions/checkout): pull --rebase refuses there, and
+        // checkout -B refuses with a dirty tree. Commit detached, then merge
+        // origin in (ours wins — this run's state is chain-reconciled) and push.
+        run("git fetch origin master");
+        run("git merge -X ours --no-edit origin/master");
+        run("git push origin HEAD:master");
+        return;
+      } catch (e) { lastErr = e; }
     }
     log(`persistGit: push failed after retries (${String(lastErr && lastErr.message || "").slice(0, 200)}) — workflow-end commit remains as backstop`);
   } catch (e) { log(`persistGit error: ${String(e.message).slice(0, 120)}`); }
