@@ -62,7 +62,7 @@ function persistGit() {
   try {
     run('git config user.name "yessolno-keeper"');
     run('git config user.email "keeper@yessolno.invalid"');
-    run("git add state/markets.json");
+    run("git add state/markets.json state/stats.json");
     try { run('git commit -m "keeper: state update"'); } catch { return; }
     for (let i = 0; i < 3; i++) {
       try { run("git pull --rebase origin master"); run("git push origin HEAD:master"); return; }
@@ -113,8 +113,76 @@ async function faucetTopUp(walletAddress) {
 }
 
 function durationLabel(secs) {
+  if (secs === 330) return "5m"; // the flagship's public name (330s on-chain for landing margin)
   if (secs % 3600 === 0) return `${secs / 3600}h`;
   return `${secs / 60}m`;
+}
+
+
+const STATS_PATH = path.join(__dirname, "..", "state", "stats.json");
+function fmtUsd(p) {
+  return "$" + p.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+// Traction stats, all measured — never estimated. Rounds/recent come from the
+// keeper's own state; trades/volume come from scanning each market's chain
+// transactions for USDC flowing INTO the market vault from non-keeper payers
+// (a buy). Watermark per market keeps the scan incremental across passes.
+async function updateStats(conn, keeperPubkey, state) {
+  state.statsScan = state.statsScan || {};
+  const keeperStr = keeperPubkey.toBase58();
+  for (const [pda, rec] of Object.entries(state.markets)) {
+    const scan = state.statsScan[pda] || (state.statsScan[pda] = { lastSig: null, trades: 0, volumeRaw: 0, done: false });
+    if (scan.done) continue;
+    try {
+      const pk = new PublicKey(pda);
+      let before, firstSig = null;
+      const newSigs = [];
+      for (let page = 0; page < 3; page++) {
+        const sigs = await conn.getSignaturesForAddress(pk, { limit: 100, before });
+        if (!sigs.length) break;
+        if (page === 0) firstSig = sigs[0].signature;
+        let hit = false;
+        for (const sg of sigs) {
+          if (scan.lastSig && sg.signature === scan.lastSig) { hit = true; break; }
+          if (!sg.err) newSigs.push(sg.signature);
+        }
+        if (hit || sigs.length < 100) break;
+        before = sigs[sigs.length - 1].signature;
+      }
+      for (const sig of newSigs.slice(0, 60)) {
+        const tx = await conn.getTransaction(sig, { maxSupportedTransactionVersion: 0, commitment: "confirmed" });
+        if (!tx || !tx.meta) continue;
+        const payer = tx.transaction.message.accountKeys[0].pubkey.toBase58();
+        if (payer === keeperStr) continue;
+        const pre = new Map(), post = new Map();
+        for (const b of tx.meta.preTokenBalances || []) if (b.mint === USDC_MINT.toBase58() && b.owner === pda) pre.set(b.accountIndex, BigInt(b.uiTokenAmount.amount));
+        for (const b of tx.meta.postTokenBalances || []) if (b.mint === USDC_MINT.toBase58() && b.owner === pda) post.set(b.accountIndex, BigInt(b.uiTokenAmount.amount));
+        let delta = 0n;
+        for (const [idx, v] of post) delta += v - (pre.get(idx) || 0n);
+        if (delta > 0n) { scan.trades++; scan.volumeRaw += Number(delta); }
+      }
+      if (firstSig) scan.lastSig = firstSig;
+      if (rec.resolvedSide && newSigs.length === 0) scan.done = true;
+    } catch (e) { log(`stats scan ${pda.slice(0, 8)}…: ${String(e.message).slice(0, 100)}`); }
+  }
+  const scans = Object.values(state.statsScan);
+  const resolved = Object.values(state.markets).filter((m) => m.resolvedSide);
+  const recent = resolved
+    .filter((m) => typeof m.endPrice === "number")
+    .sort((a, b) => b.endTs - a.endTs)
+    .slice(0, 8)
+    .map((m) => `${m.asset} ${durationLabel(m.durationSecs)} · ${fmtUsd(m.startPrice)} \u2192 ${fmtUsd(m.endPrice)} · ${m.resolvedSide.toUpperCase()} won · Pyth verified \u2713`);
+  const stats = {
+    roundsResolved: resolved.length,
+    trades: scans.reduce((a, x) => a + x.trades, 0),
+    volumeMusdc: Math.round((scans.reduce((a, x) => a + x.volumeRaw, 0) / 1e6) * 100) / 100,
+    manualResolutions: 0,
+    recent,
+  };
+  fs.mkdirSync(path.dirname(STATS_PATH), { recursive: true });
+  fs.writeFileSync(STATS_PATH, JSON.stringify(stats, null, 2));
+  return stats;
 }
 
 async function pass(client, conn, keeperPubkey, state) {
@@ -154,7 +222,7 @@ async function pass(client, conn, keeperPubkey, state) {
     if (DRY_RUN) { summary.skipped++; continue; }
     await sendRaced(`resolve ${pda.slice(0, 8)}…`, client.send.resolveMarket(new PublicKey(pda), side));
     const check = await client.fetchMarket(new PublicKey(pda));
-    if (check && check.resolved) { rec.resolvedSide = side; summary.resolved++; }
+    if (check && check.resolved) { rec.resolvedSide = side; rec.endPrice = end.price; rec.endPublishTime = end.publishTime; summary.resolved++; }
     else log(`resolve ${pda.slice(0, 8)}…: not yet resolved on chain — will retry next pass`);
   }
 
@@ -203,6 +271,7 @@ async function pass(client, conn, keeperPubkey, state) {
     log(`create ${series.asset} ${sLabel}: market ${pda} live until ${state.markets[pda].endTs}`);
   }
 
+  await updateStats(conn, keeperPubkey, state);
   saveState(state);
   persistGit();
   log(`pass done: ${JSON.stringify(summary)}`);

@@ -8,5 +8,6 @@ keeper-wallet.json
 *-wallet.json
 state/*
 !state/markets.json
+!state/stats.json
 *.log
 .DS_Store
