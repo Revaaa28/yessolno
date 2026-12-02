@@ -63,6 +63,9 @@ function persistGit() {
   try {
     run('git config user.name "yessolno-keeper"');
     run('git config user.email "keeper@yessolno.invalid"');
+    // actions/checkout leaves the workspace in detached HEAD — pull --rebase
+    // refuses there. Put the state commit on a real local branch first.
+    run("git checkout -B master origin/master");
     run("git add state/markets.json state/stats.json");
     try { run('git commit -m "keeper: state update"'); } catch { return; }
     for (let i = 0; i < 3; i++) {
