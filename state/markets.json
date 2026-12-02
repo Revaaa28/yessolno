@@ -1203,7 +1203,9 @@
       "startPrice": 71.94541237,
       "startPublishTime": 1796221794,
       "endTs": 1796222155,
-      "resolvedSide": null
+      "resolvedSide": "no",
+      "endPrice": 71.85479755,
+      "endPublishTime": 1796222409
     }
   },
   "statsScan": {
