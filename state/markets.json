@@ -4039,7 +4039,7 @@
       "lastSig": "5kmH3bzaMZyVnPQYY1WyfgJCEMFBggRxwX6TyKgvMKu54ZCCMfyprbed9LyJuVnDEkaH84qcfg2Y9G6MVF2b3Avx",
       "trades": 0,
       "volumeRaw": 0,
-      "done": false
+      "done": true
     },
     "DBhFqpzFTNNY7araUXzFGsHGid6hzfhSickC1QNMK7dk": {
       "lastSig": "5CkRPVVzYB3J41WFd8iuBTQK6jm4wvXmc6SQwGkifzpjsDtn2TV2Lz8d75chhyhE2EeXWug8YDVEexHsZLb4C8AM",
@@ -4108,7 +4108,7 @@
       "done": true
     },
     "HijhX8TdMcgPRUeiUUQMwFJnChX99bxdWd33vfCG1UA": {
-      "lastSig": "2YtJbuHkZeHN9DSP2G9dvoZ4gMse8KAAEdLQ1MZAWNpXp8fhb2mot5xrYPSN5sM4ExrB5PUjyXd1jAgHycpPM9i1",
+      "lastSig": "5qRfSHqvEkXRtXYz6yLLxLtkTEt244h5av6QDu59bFGVnzjoi6ZjHuyGK7Sxx4E9nJz1qnACnEP4BgqB6bQdeig5",
       "trades": 0,
       "volumeRaw": 0,
       "done": false
