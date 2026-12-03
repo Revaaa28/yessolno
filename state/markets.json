@@ -2756,6 +2756,14 @@
       "startPublishTime": 1796279094,
       "endTs": 1796280031,
       "resolvedSide": null
+    },
+    "G9v65C2Z3orXC8Y4iQKvxsfWbCUt9niFuhUNy7sEWKDK": {
+      "asset": "SOL",
+      "durationSecs": 330,
+      "startPrice": 68.38164577,
+      "startPublishTime": 1796279408,
+      "endTs": 1796279758,
+      "resolvedSide": null
     }
   },
   "statsScan": {
@@ -4389,7 +4397,7 @@
       "lastSig": "5BCz245LKb2CcGp74DjdZ59rZPwNxL3L2BksoHASZCVpgfbLxdNK7vstJxyE2nQAftpx5fNAmAWvPeHQMzgiypR7",
       "trades": 0,
       "volumeRaw": 0,
-      "done": false
+      "done": true
     },
     "6Cd3d464X7NPR1172ezRTeXCs72NtmXHfiwm4HyaDqi8": {
       "lastSig": "22ZoaoEJwZRvWMTtzrL6Cb9teRodLaA7TftA54Eh1VcK8Q1T4tZiY6Pp4ZtVFYqMP9TfNcnAkPPhPr5DcHzY4Rqz",
@@ -4398,7 +4406,7 @@
       "done": true
     },
     "DFzrVoGvfLAVUs4Z31gLCLoaiuh9keK4ZgPPoW2jvuAr": {
-      "lastSig": "5Q69cK5G7waiWQKHg4vggEzdntkuzh9vgiekLFr96CNA5aT3tGWhAL69njATSnv3rfgtRSMJeXdfKw3S2C9voH9q",
+      "lastSig": "2n4TPGN1ZX9JDYxQDxmSPfqR281PzYTDBWn5mwLC8vAMjx4QxiV1VwzmBeF7ZkCV6nXoZyC34ZMB9GZxARH54sbF",
       "trades": 0,
       "volumeRaw": 0,
       "done": false
@@ -4410,7 +4418,7 @@
       "done": false
     },
     "27zyNfyo7Ww7L9yV5QVbJaNEdv1gJAXk3fTMmLy4r9zL": {
-      "lastSig": "5SUAzssDXtMN51kTNXSYkZuXgSGX689PKckh2Qyn9ZHWK9oH2dvn1sFQvQrdpyrmMDQPFaVhXLKogSY75HUZyRA4",
+      "lastSig": "3wuZea8dLphDzPxPSkHh1Qm3AWYGh2aJSfB3LxW4jT4TcbYf7FvwqBFKRXQJS5kPt8NmvJoKmKepF8RKnoj4QGub",
       "trades": 0,
       "volumeRaw": 0,
       "done": false
@@ -4423,6 +4431,12 @@
     },
     "4kApkBYZDhcFjfDwxDGiw5MY5PtLTd4yWXKwDEvzHBHe": {
       "lastSig": "5DeNnRLJPZ59MoXxVSFJ8GvyJ1SSCEq2AHyKt6J4rwdqXJQhAE9cdKo8RfxvSQQxoTQxGjHKxhcEjvTKpKmF4YXD",
+      "trades": 0,
+      "volumeRaw": 0,
+      "done": false
+    },
+    "G9v65C2Z3orXC8Y4iQKvxsfWbCUt9niFuhUNy7sEWKDK": {
+      "lastSig": "215sBWuoeB12JobPEPk1qpRcVtsHqx6njpYnwQZNRBWHtxieRDQYFVwZSzyBMTpGQkKgQdvyfJfqipxCd7Hh7gMD",
       "trades": 0,
       "volumeRaw": 0,
       "done": false
