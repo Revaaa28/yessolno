@@ -5994,6 +5994,14 @@
       "startPublishTime": 1796379558,
       "endTs": 1796383227,
       "resolvedSide": null
+    },
+    "FeQ9i4sAWoiooCekxy87ZiXtomMiaF2PtTKQABprCTrn": {
+      "asset": "BTC",
+      "durationSecs": 900,
+      "startPrice": 51246.92352574,
+      "startPublishTime": 1796379852,
+      "endTs": 1796380826,
+      "resolvedSide": null
     }
   },
   "statsScan": {
@@ -9514,7 +9522,7 @@
       "done": true
     },
     "5LKgBNkjnZgUJAMrVNNjv5wgSHWPfgERR5NbDZRX7C9v": {
-      "lastSig": "4jCSxLMs2ZzsWBWmuGjnKcypRKeg5L1rca7aGZ4ekSjYGwNcy89cwKRncsUxHdkUNVqyWUuRijSZafMpLDv7qpDo",
+      "lastSig": "5wXiEqkCsMjkQCypFmxwSZ4aVxtsXttNrF576J7uAQnPtrj24S4gKNagLwwThJrr8dbMz6FpVENFSsd498UYw487",
       "trades": 0,
       "volumeRaw": 0,
       "done": false
@@ -9574,7 +9582,7 @@
       "done": true
     },
     "FW7xv64gL9M4vjeir7pd8mqwzNTamaaua4775bhECWAn": {
-      "lastSig": "2zBzPSgkTbXXEarxTzMXwFAXasj9K749DL9unZitcRizFbKvuMdUZbJxrkcUbiAAxvt5zxhVp1TAdcnaD2d7nvVM",
+      "lastSig": "YotCHYhsZjn6HEJj3GK7E62Rspz4GPiwAnmWV7et4qSbzWByv1TKU7L1u6YDCWcdeMP9jhxd3t5pJEHTG7CHyLj",
       "trades": 0,
       "volumeRaw": 0,
       "done": false
@@ -9583,7 +9591,7 @@
       "lastSig": "3vVLMUCjMrZwK6XucayQDfR8Eq7RcjhsvcRc7F41hXbsTttUjiswCvFXYTKjWErwaPHK6g8TBkSqX1NL3R5GCnj4",
       "trades": 0,
       "volumeRaw": 0,
-      "done": false
+      "done": true
     },
     "6zyMK1hAx1mJa1w7nR3voxkByfDD5DSRtdGWbFziz3J7": {
       "lastSig": "41t3RD6kc68Lfs5tPAWktL1optWPxTt5MrSWmV2sjoDwFpWbnhuZpcs2xU5x9tUUUAnbuwC1NJzYTayHWY6LuxCS",
@@ -9605,6 +9613,12 @@
     },
     "6ZMvwnf5EAJtnHJ9byAsXmSFzAYZhmQhqRbTRLfWtHwr": {
       "lastSig": "5nhdh9b1L89SN8jFJ27XYjn7TFCaujruXHr4oCmuLLUSRe8NrUBdn4fDqBiLXYB8FzNaJCvMzYJ2PBHTy9vEQR62",
+      "trades": 0,
+      "volumeRaw": 0,
+      "done": false
+    },
+    "FeQ9i4sAWoiooCekxy87ZiXtomMiaF2PtTKQABprCTrn": {
+      "lastSig": "5eQbtDYX8QpUNsujSecBw4ZCyCVx2tVgpqqqXP7kDFaziF3Viw19spDPcP2meney8jtKfQqBFgBjo7CmWeQG3Hwt",
       "trades": 0,
       "volumeRaw": 0,
       "done": false
