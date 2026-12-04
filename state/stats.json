@@ -1,16 +1,16 @@
 {
-  "roundsResolved": 592,
+  "roundsResolved": 594,
   "trades": 6,
   "volumeMusdc": 34.3,
   "manualResolutions": 0,
   "recent": [
+    "SOL 5m · $66.52 → $66.72 · YES won · Pyth verified ✓",
+    "SOL 15m · $66.62 → $66.72 · YES won · Pyth verified ✓",
     "SOL 5m · $66.62 → $66.52 · NO won · Pyth verified ✓",
     "BTC 15m · $50,983.56 → $50,456.44 · NO won · Pyth verified ✓",
     "SOL 15m · $66.82 → $66.49 · NO won · Pyth verified ✓",
     "SOL 5m · $66.87 → $66.62 · NO won · Pyth verified ✓",
     "BTC 15m · $51,008.61 → $50,777.90 · NO won · Pyth verified ✓",
-    "SOL 5m · $66.79 → $66.87 · YES won · Pyth verified ✓",
-    "SOL 15m · $66.84 → $66.87 · YES won · Pyth verified ✓",
-    "SOL 5m · $66.84 → $66.79 · NO won · Pyth verified ✓"
+    "SOL 5m · $66.79 → $66.87 · YES won · Pyth verified ✓"
   ]
 }
