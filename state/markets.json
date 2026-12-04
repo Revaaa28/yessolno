@@ -5999,7 +5999,9 @@
       "startPrice": 50607.97833626,
       "startPublishTime": 1796379558,
       "endTs": 1796383227,
-      "resolvedSide": null
+      "resolvedSide": "yes",
+      "endPrice": 51318.903207150004,
+      "endPublishTime": 1796383445
     },
     "FeQ9i4sAWoiooCekxy87ZiXtomMiaF2PtTKQABprCTrn": {
       "asset": "BTC",
@@ -6097,7 +6099,9 @@
       "startPrice": 66.75367479,
       "startPublishTime": 1796382299,
       "endTs": 1796383225,
-      "resolvedSide": null
+      "resolvedSide": "yes",
+      "endPrice": 67.04752063000001,
+      "endPublishTime": 1796383481
     },
     "C9F6eY43zkYtBjKVJCv4DVJhk4H1Sw5LZQpXEETFixVM": {
       "asset": "SOL",
