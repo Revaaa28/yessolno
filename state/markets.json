@@ -6096,6 +6096,22 @@
       "startPublishTime": 1796382299,
       "endTs": 1796383225,
       "resolvedSide": null
+    },
+    "C9F6eY43zkYtBjKVJCv4DVJhk4H1Sw5LZQpXEETFixVM": {
+      "asset": "SOL",
+      "durationSecs": 330,
+      "startPrice": 66.80358652,
+      "startPublishTime": 1796382586,
+      "endTs": 1796382950,
+      "resolvedSide": null
+    },
+    "GmnimMUgAR2qSi3XeMnLe3PfKYm561rPM9Y8g9JrAqrm": {
+      "asset": "BTC",
+      "durationSecs": 900,
+      "startPrice": 51197.430372250004,
+      "startPublishTime": 1796382512,
+      "endTs": 1796383521,
+      "resolvedSide": null
     }
   },
   "statsScan": {
@@ -9748,7 +9764,7 @@
       "done": true
     },
     "7vjwiLkBDZZjDiVc2QdFLoKZgF1JRciueqeVcfQeAr49": {
-      "lastSig": "35fntNwvyFSSMfE5g2AvWPMfspAK81LwHENNBorTZghaT2Ak1tXxn2V3PYWqd1Bajz1sqpJEegFhH6gs7Qe2STaH",
+      "lastSig": "2Nudwx46o9DzA8UNkgVvke37PYrHLvPb7drmrP1xDUSHLZGZAf1tPpJdjApDCF7Wb5kNwT6T7HC2wwFK81UEiogh",
       "trades": 0,
       "volumeRaw": 0,
       "done": false
@@ -9760,13 +9776,25 @@
       "done": false
     },
     "5h85nNBRqFKPnwTCHRQJo6KW1aFbtZ21zVTBwNwamrqj": {
-      "lastSig": "bAapMs2ZL9dxA7Qr4KxgWDVTdPZ7eS7gnvK3CrhTsVe7B1T6xbecVoRNjnQTU3ZCjc895TWecu7ibQPCjTieabR",
+      "lastSig": "629YFNAhkZT16WtVirenBDjckKR7ZVgsMCtnLZVyFMbxv5bCCMmir94w7g8F5osQqB58cnkFz6hTw1wGmCV1F1t8",
       "trades": 0,
       "volumeRaw": 0,
       "done": false
     },
     "3aLpKyt7fLFSzsAMJD9zhzG1CBotBydJtFrJN4qjCqCe": {
       "lastSig": "nFXfNEgNG1ppiLZg47SgL5ykk5oTR1y7DcyZ4EYiUta2qRcuWkJZMPQFLPvx8bvar8zwdjZASgzkUtVoWH3J4t4",
+      "trades": 0,
+      "volumeRaw": 0,
+      "done": false
+    },
+    "C9F6eY43zkYtBjKVJCv4DVJhk4H1Sw5LZQpXEETFixVM": {
+      "lastSig": "2kFWzR2upbjErfzevaiMam2KCKkPGkggR5oZeu6YmDq1Z8MP4QeajNQcU1TpUf7Zdbeom3THVvcPf1PPd2KNwdfU",
+      "trades": 0,
+      "volumeRaw": 0,
+      "done": false
+    },
+    "GmnimMUgAR2qSi3XeMnLe3PfKYm561rPM9Y8g9JrAqrm": {
+      "lastSig": "4LLefRffYnNeQbhysGvSDmuZoEPT8QbNK2V8YodoJQ1zBcTfgLZr6gk4bFcNUjaUyeZXAVCcLm4BQ2J5ZemCK5KX",
       "trades": 0,
       "volumeRaw": 0,
       "done": false
