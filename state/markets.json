@@ -5544,6 +5544,14 @@
       "startPublishTime": 1796368811,
       "endTs": 1796372426,
       "resolvedSide": null
+    },
+    "5SJkjpRCGVpz7K9fm9pA4xUPbD3BsBNDpajsQq5mPQTt": {
+      "asset": "BTC",
+      "durationSecs": 900,
+      "startPrice": 51131.261935,
+      "startPublishTime": 1796369116,
+      "endTs": 1796370022,
+      "resolvedSide": null
     }
   },
   "statsScan": {
@@ -8794,7 +8802,7 @@
       "done": true
     },
     "Hz4H4Pzp7vuvBb3PtS7XRDStodvfpo326fc5Ts11DaUH": {
-      "lastSig": "4BfYdqw9mTzXcAZv5dS5uPBbxQedTgNSSmxwnXFgyV5LA5XVZ24qDx8AaeXea3sdxuwHyhTLfxiXSLLx7wiLFeQd",
+      "lastSig": "2XmwktpMHQJbhRMQWvRHm8NB6rZcrtvCjZx3Hf6wEE75YrH8zm5ZQiMN24ERD4sM4Y3Ssz251rC2UfHpvGKgL3uM",
       "trades": 0,
       "volumeRaw": 0,
       "done": false
@@ -8854,7 +8862,7 @@
       "done": true
     },
     "9zFqtCtBgV5tG6Nmu6GSFpN3Bz7W5yVbEhb23bi2fmGU": {
-      "lastSig": "5wssDKwJ4Z3SgqTYYuJz8XHsFdSXDY9zAPxVLgg3aswi8dL73iwdhqP4PeVZqmS67eEHxafy7kVXPb6o7Ripwtg3",
+      "lastSig": "5GvLabbxuWbFiknu9oTUboFTxFg9fA7wsLnaThDXDQm8hUVEbxtFyfUKR52ZaDLdQUpmgTxzMXibvSq5gMJJxBNW",
       "trades": 0,
       "volumeRaw": 0,
       "done": false
@@ -8863,7 +8871,7 @@
       "lastSig": "54dgoqqkmZfpt6VBBGKZzVrfi4hEYR9Ar1Wyvj5UCyRf8XLs22a9D7PHGXcGt8HNE8wWsLfk2sbs3xuFK9wmpdcn",
       "trades": 0,
       "volumeRaw": 0,
-      "done": false
+      "done": true
     },
     "DDRnX7PUPYCd6fpM1MKo1kAFXtM6yHPuj26d9tq9sMAd": {
       "lastSig": "5UyAHutXTkD4gHCrDZhsQ5Aj3VvFrV5BdwiYcM9Mp9NBt6tmyRXPapxxBThhL44bwbJGrfgKgfhSgMe6fDw1gUZk",
@@ -8885,6 +8893,12 @@
     },
     "84ZkHiaqRQtEZYC2u1BZzEShpZxahuFQc9mEM1wzSx2X": {
       "lastSig": "weFrmKFBSdApWiJqmkdvNJexWyxdZu5zPFX1zdhWJJUVVmvt7Gp7w1X854vdTaHMHwzu6g9DzzRoHWFU9xdCyBA",
+      "trades": 0,
+      "volumeRaw": 0,
+      "done": false
+    },
+    "5SJkjpRCGVpz7K9fm9pA4xUPbD3BsBNDpajsQq5mPQTt": {
+      "lastSig": "5baqVEZBaqBVXc7B9bXYkuQTgkHgufuXANqduBJi4ofk5BRs2K3EKzR9n4bEybsi89qXLeaVGTVK13Tc5Pwq8FHS",
       "trades": 0,
       "volumeRaw": 0,
       "done": false
