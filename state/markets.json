@@ -6294,6 +6294,14 @@
       "startPublishTime": 1796386798,
       "endTs": 1796390419,
       "resolvedSide": null
+    },
+    "KUneBoMeHuJYH99xE57fYUuW7DPB7SLj25R1eSgAh41": {
+      "asset": "BTC",
+      "durationSecs": 900,
+      "startPrice": 51926.91679043,
+      "startPublishTime": 1796387108,
+      "endTs": 1796388023,
+      "resolvedSide": null
     }
   },
   "statsScan": {
@@ -9994,7 +10002,7 @@
       "done": true
     },
     "GWqyFEjHAc1yaDdDsX5SBqijCdGTCjUvXFSyX448ZMt8": {
-      "lastSig": "3xbeFPFthtSdhbBQvuRZw9QZj15wLxKhkDC8u6LYigAidFGVbdbmAE9vjMm5a7kzWAUUyykDBKAvg2hot644CxN2",
+      "lastSig": "4sApxzznNsvKAJgjxcLFQMLzsPzzrG3T6wJDhRwQUpfpzxsPPWYd6EA75FMVeftmbzK9ghLuyAsJdZEUop2sjebQ",
       "trades": 0,
       "volumeRaw": 0,
       "done": false
@@ -10054,7 +10062,7 @@
       "done": true
     },
     "716g79ySsNUhpsougXrTkD2da7djXwsdwW2U7hYo8YNb": {
-      "lastSig": "2sAzoH3EiyK7eE36Si5ctEemErRh1hP6ip4YX8tXsSCDRPgDiTQwwAf2JvjFfRAtBuNx8zcU96ezzACZMLVLTNtD",
+      "lastSig": "31kFLgCfabq8BXYQpkRY2Y7J7y4qWkTo8SPCd1Nk4sgDUpAs4RVKksg4HpPaAsBoyPqLXdGAXKrJDdaJBnLnr9db",
       "trades": 0,
       "volumeRaw": 0,
       "done": false
@@ -10063,7 +10071,7 @@
       "lastSig": "441JWVvnLSnkQvgKr5hMo2rdbui9Hk8gZn2QHJUjiZ5XUtWyxBmKdnH95uNN7w2TFJPThsFkdB9oqUwucaCiSuaj",
       "trades": 0,
       "volumeRaw": 0,
-      "done": false
+      "done": true
     },
     "Hnryp9TMeoEAv2Ciw7e7cSsncWPb2AmqKhGgTh6k4cpR": {
       "lastSig": "4jiRqSJAVySmE5B5Zp44E2sDWJaEAkGiCf2LRd1Drp8ww1rNQC1M7uXhR3oBRD6hYAfyatwUhhqMJkBRBFfBBCcQ",
@@ -10085,6 +10093,12 @@
     },
     "9efvkppx4xfvjWxWzTDu1ugRxxq2wHC1QQ18wqExSJEo": {
       "lastSig": "51ncsZJytu23NP7GXN5X66NNjjs9JRsQL9mW75f3LPMHsqDhdPMUFa3ETARd8sxmp1MvMt5TAbJjGqKvUUAykveV",
+      "trades": 0,
+      "volumeRaw": 0,
+      "done": false
+    },
+    "KUneBoMeHuJYH99xE57fYUuW7DPB7SLj25R1eSgAh41": {
+      "lastSig": "2Ssxfrcfwb6xahNirk8rVzNuwtM7bU6dQC1b2qKaAzrdxzmkWvrW1ePYmTmpZHYqTwL1ayTjHLL58QNBUgve4xr3",
       "trades": 0,
       "volumeRaw": 0,
       "done": false
