@@ -6580,6 +6580,14 @@
       "startPublishTime": 1796393665,
       "endTs": 1796394632,
       "resolvedSide": null
+    },
+    "BUumBYQYroimkexRWd9BhubXSLwxsZTsJbHykA4xvJFS": {
+      "asset": "SOL",
+      "durationSecs": 900,
+      "startPrice": 65.89975502,
+      "startPublishTime": 1796394026,
+      "endTs": 1796394926,
+      "resolvedSide": null
     }
   },
   "statsScan": {
