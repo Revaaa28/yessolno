@@ -5805,7 +5805,9 @@
       "startPrice": 66.79808329000001,
       "startPublishTime": 1796375392,
       "endTs": 1796375751,
-      "resolvedSide": null
+      "resolvedSide": "yes",
+      "endPrice": 66.83956162,
+      "endPublishTime": 1796376005
     },
     "6T19Vsw3syrXn2arWmtZKKF2kHm7BakCQXqN8mhX8ARs": {
       "asset": "BTC",
