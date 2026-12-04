@@ -6119,7 +6119,9 @@
       "startPrice": 51197.430372250004,
       "startPublishTime": 1796382512,
       "endTs": 1796383521,
-      "resolvedSide": null
+      "resolvedSide": "no",
+      "endPrice": 50985.39,
+      "endPublishTime": 1796383706
     },
     "HroiH7rtr1M6zyd5Q2C7MF31za1y7vwQWXRFnbFnEDuc": {
       "asset": "SOL",
@@ -6127,7 +6129,9 @@
       "startPrice": 66.97532102,
       "startPublishTime": 1796383191,
       "endTs": 1796383557,
-      "resolvedSide": null
+      "resolvedSide": "no",
+      "endPrice": 66.83190362,
+      "endPublishTime": 1796383802
     },
     "H8FVYX62JFAn9AKzQvksCeAqneg6bMqcPvqafZv4Uswk": {
       "asset": "SOL",
