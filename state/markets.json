@@ -5626,6 +5626,14 @@
       "startPublishTime": 1796370908,
       "endTs": 1796371819,
       "resolvedSide": null
+    },
+    "98sVmic1GG4d11bnF7ctoWWAvo1cHYgDSN1no5VcYye8": {
+      "asset": "SOL",
+      "durationSecs": 330,
+      "startPrice": 66.87689411,
+      "startPublishTime": 1796371194,
+      "endTs": 1796371554,
+      "resolvedSide": null
     }
   },
   "statsScan": {
@@ -8987,7 +8995,7 @@
       "lastSig": "2KZGSQ5vmLVg86qsuU1YCjwVMwuS1hCFRVZmAohY6vp9KtBPMhMgbijRPwxcsZdhZe41UrnpioBybU9Ke7j86Ce",
       "trades": 0,
       "volumeRaw": 0,
-      "done": false
+      "done": true
     },
     "AHXPKrqsyEnccKfZ8vT5o9Rpko1xvX9NStY3CqRMDW6q": {
       "lastSig": "mpjd1xvyuvV8UgMsCE2MGciURLMA6wNDvRYNr6kxsDfKxFTrbPzSpYUVRcXfvVLyNbc3bn3CNKaP4DnvCB5dazZ",
@@ -8996,13 +9004,13 @@
       "done": true
     },
     "HDtPqfEPCCDACAXK2VueLpeRJdqy6arWGx49kgDbdDrD": {
-      "lastSig": "4SEjARnHtYxfUbMP5t9HhRFdi48apRntagU5Ti5JmFEXoo9euRAZQfaf3YC9nJzApKj9oovk7VsBDoZh632QjBXt",
+      "lastSig": "2pcmzyFiVRQYjtaJBhtvUTPrnoHibVNH8Reui3PLmMX37xYfvA6acdPsJYWybHbPk37xVvFZVZjFLANEB5v3UoPN",
       "trades": 0,
       "volumeRaw": 0,
       "done": false
     },
     "CSXkbTquFiv4heXoHvn3aFdok1U3dNFvaM9NJq3cAhC7": {
-      "lastSig": "2Eqd8cngWq78ptE2jXxVqN86su6y18wjCMw17BH1feHpxran1V3jgkVHpujzGXXWzPF9BHPvJUbMZZK2F4FpSwzk",
+      "lastSig": "5HkqWSrYyWGyNDYUecPPigstSSqj5sjhHwe2Z76yLZqGUwemVwwEGVYrmXbmApRUG1pAHS1pBe3ksyjYg6bAhsrP",
       "trades": 0,
       "volumeRaw": 0,
       "done": false
@@ -9015,6 +9023,12 @@
     },
     "9owndrS2y34eXSvhYGiCUh2F5L6eq5hdFgpyGJqF2ZFt": {
       "lastSig": "6FBussUdAPVu9Ty1q1dDpwLv21AjJisyjv5xZu7357D1VQq9qtdJiWEGn6S4XdFki3Pd62bxY746dETfc54LUpq",
+      "trades": 0,
+      "volumeRaw": 0,
+      "done": false
+    },
+    "98sVmic1GG4d11bnF7ctoWWAvo1cHYgDSN1no5VcYye8": {
+      "lastSig": "24LBKiRsmCCHidphso2LM7erjh3FCS8ZsCdhUvh1d421UErYtTadCSCkErCHKhL3uYzB7GeBuM9cCXC61xtVvLMr",
       "trades": 0,
       "volumeRaw": 0,
       "done": false
