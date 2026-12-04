@@ -5274,6 +5274,14 @@
       "startPublishTime": 1796362512,
       "endTs": 1796363427,
       "resolvedSide": null
+    },
+    "DArmLoEYkcA5Hjcm8bNYget2gdjKbYubcTnsVejYF2Kb": {
+      "asset": "BTC",
+      "durationSecs": 900,
+      "startPrice": 51586.24953699,
+      "startPublishTime": 1796362775,
+      "endTs": 1796363726,
+      "resolvedSide": null
     }
   },
   "statsScan": {
@@ -8422,7 +8430,7 @@
       "done": true
     },
     "CHKwCQWHDG7AqSgF3KGfTBmUZZ54d2BCBruu2iXLsJCY": {
-      "lastSig": "2uCJ8GNZzGfDDp2shUsnVLMjTkPcfarjZxBsfgvp9C1DEmUhD9H9joLVCBEtGUr34GeDHFEgdxvCdJEHSFcmrspM",
+      "lastSig": "57RM9p5xkmGidMeuK5duwKoY1fAAqfwJPGgc3qiNn2MLCYbUCtpYxNx66z2HQMSwFoi4q3HxJSFdkiWEz1gTdHxs",
       "trades": 0,
       "volumeRaw": 0,
       "done": false
@@ -8437,7 +8445,7 @@
       "lastSig": "3qvCou37h6hCMvgoWXTdmF4q7FKxBsvfJVgYGXzpXLQ2pm4rbjcUmBtW3UnyvpRNuv9yGCa9eDqNpA7L3cttrQ2S",
       "trades": 0,
       "volumeRaw": 0,
-      "done": false
+      "done": true
     },
     "97S5BYEmaoQ1jz5ryyYZbFEpbEbjSuor5ukDrsXrkNSr": {
       "lastSig": "p34cFTR1BwPLM37SVGsEAvQoTTuwWbzbRhkm2hS458eQDbjGH6qgCdYweYimtggrjRG8fQCR59nePGK5HJz6dmC",
@@ -8453,6 +8461,12 @@
     },
     "BmQbZ6NF82h5x7E7kTreQ5YVPEfCYXz3XEinwE2z7JwF": {
       "lastSig": "35JVxxnwSLjfmd8Nx3bXgi3xX1hAvGmkQgX9MjstM5nHGvgGsh1RRbM2X1GkGhEtxGDLdTSc5YbK4Xt6T98s2ZNe",
+      "trades": 0,
+      "volumeRaw": 0,
+      "done": false
+    },
+    "DArmLoEYkcA5Hjcm8bNYget2gdjKbYubcTnsVejYF2Kb": {
+      "lastSig": "5R3vogwBhsnDXAXezmbjFZTfLafJbQ1NJjm57RHghkGZdujXgQXKZsHB5uQLSeoCgYniDLEUxZnSwU5GoHCNX2m5",
       "trades": 0,
       "volumeRaw": 0,
       "done": false
