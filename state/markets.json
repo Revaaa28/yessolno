@@ -4737,7 +4737,9 @@
       "startPrice": 68.57100552,
       "startPublishTime": 1796349603,
       "endTs": 1796350520,
-      "resolvedSide": null
+      "resolvedSide": "no",
+      "endPrice": 68.5045524,
+      "endPublishTime": 1796350532
     },
     "92ufQs8GAK1bfyTCYaCQvGbc2wjSthButabBJd7z8Mbv": {
       "asset": "BTC",
@@ -4753,7 +4755,9 @@
       "startPrice": 68.58098747,
       "startPublishTime": 1796349889,
       "endTs": 1796350253,
-      "resolvedSide": null
+      "resolvedSide": "no",
+      "endPrice": 68.5045524,
+      "endPublishTime": 1796350532
     }
   },
   "statsScan": {
