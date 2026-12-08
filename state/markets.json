@@ -10729,13 +10729,13 @@
       "lastSig": "dYVgC1pJT6R3vcuv9E4fTyR4vXZcPA4rmfQNwVzqkS23cVvR6XL8RfJFcN4gAHoDWrvENLdWUi6PzwPzma5DMqL",
       "trades": 0,
       "volumeRaw": 0,
-      "done": false
+      "done": true
     },
     "9FTWZjuNpBDPRFtw6p6udLujgeR7X5LVXJDhYLTNyqke": {
       "lastSig": "XnBkSG8UheMsRYeNtRYf4mNoHXXm3qPgDTvqQx6VfXj2Kb1Y2P85srvjpAU6dGbzEBzQgvDT6JuZuCZYdFEbAV8",
       "trades": 0,
       "volumeRaw": 0,
-      "done": false
+      "done": true
     }
   }
 }
